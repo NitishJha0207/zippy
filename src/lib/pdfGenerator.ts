@@ -1,4 +1,5 @@
 import { format } from 'date-fns';
+import { gstHalfRateLabel } from './utils';
 
 interface InvoiceData {
   invoice: {
@@ -356,8 +357,8 @@ export function printInvoice(data: InvoiceData): void {
           </div>
           <div class="col">
             <div class="row">Total Amount before Tax: <span style="float: right;">${invoice.subtotal.toFixed(2)}</span></div>
-            <div class="row">CGST 2.5%: <span style="float: right;">${invoice.cgst_total.toFixed(2)}</span></div>
-            <div class="row">SGST 2.5%: <span style="float: right;">${invoice.sgst_total.toFixed(2)}</span></div>
+            <div class="row">CGST${gstHalfRateLabel(items)}: <span style="float: right;">${invoice.cgst_total.toFixed(2)}</span></div>
+            <div class="row">SGST${gstHalfRateLabel(items)}: <span style="float: right;">${invoice.sgst_total.toFixed(2)}</span></div>
             <div class="row">Total Tax Amount: <span style="float: right;">${invoice.total_tax.toFixed(2)}</span></div>
             <div class="row" style="font-weight: bold; border-top: 1px solid #000; margin-top: 4px; padding-top: 4px;">
               Total Amount after Tax: <span style="float: right;">${invoice.grand_total.toFixed(2)}</span>

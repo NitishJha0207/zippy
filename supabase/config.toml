@@ -1,0 +1,2 @@
+[functions.generate-invoice-pdf]
+verify_jwt = true

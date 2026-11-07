@@ -7,6 +7,7 @@ import { useProfile } from '../../hooks/useProfile';
 import { format } from 'date-fns';
 import toast from 'react-hot-toast';
 import { printInvoice } from '../../lib/pdfGenerator';
+import { gstHalfRateLabel } from '../../lib/utils';
 import { ShareInvoiceModal } from './ShareInvoiceModal';
 import { useInvoices } from '../../hooks/useInvoices';
 
@@ -417,11 +418,11 @@ export function InvoicePreview({ invoiceId, isOpen, onClose }: InvoicePreviewPro
                   <span className="font-medium">{invoice.subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between leading-tight">
-                  <span>CGST 2.5%</span>
+                  <span>CGST{gstHalfRateLabel(items)}</span>
                   <span className="font-medium">{invoice.cgst_total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between leading-tight">
-                  <span>SGST 2.5%</span>
+                  <span>SGST{gstHalfRateLabel(items)}</span>
                   <span className="font-medium">{invoice.sgst_total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between leading-tight">

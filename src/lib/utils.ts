@@ -47,6 +47,12 @@ export function calculateInvoiceTotals(items: InvoiceItemForm[]): InvoiceTotals 
   };
 }
 
+export function gstHalfRateLabel(items: Array<{ gst_rate: number }>): string {
+  const rates = [...new Set(items.map(item => item.gst_rate))];
+  if (rates.length !== 1) return '';
+  return ` ${Number((rates[0] / 2).toFixed(2))}%`;
+}
+
 export function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',

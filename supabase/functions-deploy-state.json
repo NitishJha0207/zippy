@@ -1,0 +1,17 @@
+{
+  "projectId": "61745293",
+  "functions": {
+    "generate-invoice-pdf": {
+      "hasChanged": false,
+      "hash": "0227b88c47f8d97dc627647a0661d4fbcd21ad53726ae78325ad889e2877d61a"
+    },
+    "generate-qr-code": {
+      "hasChanged": false,
+      "hash": "be6a08a5027d637b66299918b8636609280482b442e5c9e672f198fa45284221"
+    },
+    "send-invoice-email": {
+      "hasChanged": false,
+      "hash": "07c20ca09d5912f0ece8f349bb4a5818d5cbfbe0de3aa70ae4172fb97ee427df"
+    }
+  }
+}

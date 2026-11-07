@@ -132,6 +132,10 @@ async function generateUPIQRCode(upiId: string, name: string, amount: number, in
 
 async function generateInvoicePDF(data: InvoiceData): Promise<jsPDF> {
   const { invoice, items, profile } = data;
+  const halfRateLabel = (() => {
+    const rates = [...new Set(items.map((item) => item.gst_rate))];
+    return rates.length === 1 ? ` ${Number((rates[0] / 2).toFixed(2))}%` : '';
+  })();
   const pdf = new jsPDF('p', 'mm', 'a4');
 
   const pageWidth = pdf.internal.pageSize.getWidth();
@@ -386,11 +390,11 @@ async function generateInvoicePDF(data: InvoiceData): Promise<jsPDF> {
   pdf.text(invoice.subtotal.toFixed(2), pageWidth - margin - 20, yRight);
 
   yRight += 5;
-  pdf.text(`CGST 2.5%:`, col2X, yRight);
+  pdf.text(`CGST${halfRateLabel}:`, col2X, yRight);
   pdf.text(invoice.cgst_total.toFixed(2), pageWidth - margin - 20, yRight);
 
   yRight += 5;
-  pdf.text(`SGST 2.5%:`, col2X, yRight);
+  pdf.text(`SGST${halfRateLabel}:`, col2X, yRight);
   pdf.text(invoice.sgst_total.toFixed(2), pageWidth - margin - 20, yRight);
 
   yRight += 5;
